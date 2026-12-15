@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List API Table Viewer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <header class="page-header">
+            <h1>To-Do List Manager</h1>
+            <button type="button" id="refresh-btn" class="btn btn-secondary">Refresh Tasks</button>
+        </header>
+
+        <form id="add-task-form" class="task-form">
+            <input type="text" id="task-title" placeholder="Enter a new task..." maxlength="200" required>
+            <button type="submit" class="btn btn-primary">Add Task</button>
+        </form>
+
+        <div id="status-message" class="status-banner hidden" role="status"></div>
+
+        <div class="table-wrapper">
+            <table id="tasks-table" aria-label="To-Do Tasks Table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Task Title</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="tasks-table-body">
+                    <tr>
+                        <td colspan="4" class="empty-row">Loading tasks from API...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
